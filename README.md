@@ -69,6 +69,8 @@ Voir le commentaire en tête de `main.inc.php` (français, version la plus réce
 
 Copyright (C) 2025-2026 Charles69. GNU General Public License, version 2 ou, à votre choix, toute version ultérieure : voir `LICENSE`.
 
+Toute contribution est acceptée sous la licence du plugin (GPL version 2 ou ultérieure).
+
 Le plugin utilise vanilla-js-wheel-zoom, © 2020 worka, sous licence MIT (fichier `vanilla/LICENSE`).
 
 ---
@@ -137,5 +139,7 @@ See the comment at the top of `main.inc.php` (in French, newest first).
 ### License
 
 Copyright (C) 2025-2026 Charles69. GNU General Public License, version 2 or, at your option, any later version: see `LICENSE`.
+
+Any contribution is accepted under the plugin's license (GPL version 2 or later).
 
 The plugin uses vanilla-js-wheel-zoom, © 2020 worka, MIT license (`vanilla/LICENSE` file).
