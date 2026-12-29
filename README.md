@@ -15,7 +15,7 @@ Le plugin s'appuie sur la bibliothèque [vanilla-js-wheel-zoom](https://github.c
 - Une modale de zoom : agrandissement jusqu'à 5×, déplacement de l'image, boutons **+** et **−** (grisés quand la limite mini ou maxi est atteinte).
 - Les mêmes gestes sur mobile, tablette, écran tactile, touchpad et souris (voir le tableau ci-dessous).
 - Lien direct : l'adresse `…#zoom` ouvre la modale, le bouton « retour » du navigateur la ferme.
-- Le zoom utilise l'image **originale** (ou la plus grande version dérivée sans filigrane si un filigrane est actif).
+- Le zoom utilise l'image **originale** (ou la plus grande miniature de Piwigo, avec son filigrane, si un filigrane est actif).
 - Un bouton loupe sur la photo ou dans la barre d'actions du thème (au choix dans l'administration).
 - Sur mobile (< 768 px), la loupe est masquée : on ouvre le zoom par double tap ou pinch, et un swipe change de photo.
 
@@ -45,7 +45,7 @@ Remarques :
 - **Bootstrap Darkroom** (PC, Mac, mobiles, tablettes) : les gestes tactiles du plugin tiennent compte du double tap / PhotoSwipe et du carrousel du thème. Le titre du site passe à la ligne sur mobile (sinon il fait déborder la page).
 - **Modus**, **Elegant** (PC et Mac uniquement) : zoom à la souris et au touchpad. Les gestes tactiles mobiles ne sont pas pris en charge avec ces thèmes.
 - **Macadamia** (Piwigo 17) : loupe à droite de la photo, au-dessus de la flèche « suivante », ou ligne « Zoom » dans le menu de la roue dentée.
-- **Filigrane** : le zoom utilise la plus grande version sans filigrane, pas l'original.
+- **Filigrane** : le zoom utilise la plus grande miniature de Piwigo (XXL), avec son filigrane, pas l'original.
 - **private_derivative_protection** : l'URL de l'image passe par le filtre `get_original_url`.
 - **Back2Front** : le verso est zoomable comme le recto.
 - **Photosphères** et **vidéos** : le plugin ne fait rien (pas de zoom, pas d'erreur).
@@ -84,7 +84,7 @@ It is built on [vanilla-js-wheel-zoom](https://github.com/worka/vanilla-js-wheel
 - A zoom modal: up to 5× magnification, image panning, **+** and **−** buttons (greyed out when the minimum or maximum scale is reached).
 - The same gestures on phone, tablet, touchscreen, touchpad and mouse (see the table below).
 - Deep link: a URL ending in `#zoom` opens the modal, and the browser's back button closes it.
-- The zoom uses the **original** image (or the largest watermark-free derivative when a watermark is active).
+- The zoom uses the **original** image (or Piwigo's largest resized version, with its watermark, when a watermark is active).
 - A magnifier button on the photo or in the theme's action bar (your choice, in the administration).
 - On mobile (< 768 px) the magnifier is hidden: open the zoom with a double tap or a pinch, and swipe to change photo.
 
@@ -114,7 +114,7 @@ Notes:
 - **Bootstrap Darkroom** (PC, Mac, phones, tablets): the plugin's touch gestures take the theme's double tap / PhotoSwipe and carousel into account. On mobile the site title wraps (otherwise it makes the page overflow).
 - **Modus**, **Elegant** (PC and Mac only): zoom with a mouse or a touchpad. Mobile touch gestures are not supported with these themes.
 - **Macadamia** (Piwigo 17): magnifier to the right of the photo, above the "next" arrow, or a "Zoom" line in the gear menu.
-- **Watermark**: the zoom uses the largest watermark-free derivative, not the original.
+- **Watermark**: the zoom uses Piwigo's largest resized version (XXL), with its watermark, not the original.
 - **private_derivative_protection**: the image URL goes through the `get_original_url` filter.
 - **Back2Front**: the verso can be zoomed like the recto.
 - **Photospheres** and **videos**: the plugin does nothing (no zoom, no error).
