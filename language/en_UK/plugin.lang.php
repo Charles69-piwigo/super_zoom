@@ -1,4 +1,5 @@
 <?php
+defined('PHPWG_ROOT_PATH') or die('Hacking attempt!');
 // Super Zoom Plugin
 $lang['super_zoom_page_title'] = 'Super Zoom - Configuration';
 

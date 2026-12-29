@@ -17,7 +17,8 @@ if (empty($super_zoom_config)) {
 
 // Sauvegarde de la configuration
 if (isset($_POST['submit'])) {
-  $super_zoom_config['button_position'] = $_POST['button_position'];
+  check_pwg_token(); // jeton anti-CSRF
+  $super_zoom_config['button_position'] = (isset($_POST['button_position']) && $_POST['button_position'] === 'navbar') ? 'navbar' : 'photo';
   
   conf_update_param('super_zoom_config', serialize($super_zoom_config));
   
@@ -26,6 +27,7 @@ if (isset($_POST['submit'])) {
 
 // Assignation au template
 $template->assign(array(
+  'PWG_TOKEN' => get_pwg_token(),
   'BUTTON_POSITION' => $super_zoom_config['button_position'],
   'ADMIN_PAGE_TITLE' => 'Super Zoom - Configuration',
 ));

@@ -8,7 +8,7 @@
 
 **super_zoom** est un plugin [Piwigo](https://piwigo.org/) qui ajoute un zoom plein écran sur la page d'une photo : une fenêtre (modale) dans laquelle on peut agrandir l'image jusqu'à 5× et la déplacer, à la souris, au touchpad ou au doigt. Il est conçu pour le thème **Bootstrap Darkroom**, sur tous les appareils (PC, Mac, mobiles, tablettes). Il fonctionne aussi avec les thèmes **Modus** et **Elegant**, uniquement sur PC et Mac.
 
-Le plugin s'appuie sur la bibliothèque [vanilla-js-wheel-zoom](https://github.com/worka/vanilla-js-wheel-zoom) (licence MIT, voir `LICENSE`).
+Le plugin s'appuie sur la bibliothèque [vanilla-js-wheel-zoom](https://github.com/worka/vanilla-js-wheel-zoom) (licence MIT, voir `vanilla/LICENSE`).
 
 ### Fonctionnalités
 
@@ -44,6 +44,7 @@ Remarques :
 
 - **Bootstrap Darkroom** (PC, Mac, mobiles, tablettes) : les gestes tactiles du plugin tiennent compte du double tap / PhotoSwipe et du carrousel du thème. Le titre du site passe à la ligne sur mobile (sinon il fait déborder la page).
 - **Modus**, **Elegant** (PC et Mac uniquement) : zoom à la souris et au touchpad. Les gestes tactiles mobiles ne sont pas pris en charge avec ces thèmes.
+- **Macadamia** (Piwigo 17) : loupe à droite de la photo, au-dessus de la flèche « suivante », ou ligne « Zoom » dans le menu de la roue dentée.
 - **Filigrane** : le zoom utilise la plus grande version sans filigrane, pas l'original.
 - **private_derivative_protection** : l'URL de l'image passe par le filtre `get_original_url`.
 - **Back2Front** : le verso est zoomable comme le recto.
@@ -57,9 +58,18 @@ Une seule option, `button_position` : `photo` (par défaut) ou `navbar`. Elle es
 
 Voir le commentaire en tête de `main.inc.php` (français, version la plus récente en haut).
 
+### Version 3.0 (29/12/2026)
+
+- Compatible avec Piwigo 16.5 et 17
+- Thème Macadamia de Piwigo 17 pris en charge
+- Sécurité : formulaire de configuration protégé par jeton
+- Licence GPL version 2 ou ultérieure
+
 ### Licence
 
-Le plugin utilise vanilla-js-wheel-zoom, © 2020 worka, sous licence MIT (fichier `LICENSE`).
+Copyright (C) 2025-2026 Charles69. GNU General Public License, version 2 ou, à votre choix, toute version ultérieure : voir `LICENSE`.
+
+Le plugin utilise vanilla-js-wheel-zoom, © 2020 worka, sous licence MIT (fichier `vanilla/LICENSE`).
 
 ---
 
@@ -67,7 +77,7 @@ Le plugin utilise vanilla-js-wheel-zoom, © 2020 worka, sous licence MIT (fichie
 
 **super_zoom** is a [Piwigo](https://piwigo.org/) plugin that adds a full-screen zoom to the photo page: a modal window where the image can be magnified up to 5× and panned, with a mouse, a touchpad or a finger. It is designed for the **Bootstrap Darkroom** theme, on every device (PC, Mac, phones, tablets). It also works with the **Modus** and **Elegant** themes, on PC and Mac only.
 
-It is built on [vanilla-js-wheel-zoom](https://github.com/worka/vanilla-js-wheel-zoom) (MIT license, see `LICENSE`).
+It is built on [vanilla-js-wheel-zoom](https://github.com/worka/vanilla-js-wheel-zoom) (MIT license, see `vanilla/LICENSE`).
 
 ### Features
 
@@ -103,6 +113,7 @@ Notes:
 
 - **Bootstrap Darkroom** (PC, Mac, phones, tablets): the plugin's touch gestures take the theme's double tap / PhotoSwipe and carousel into account. On mobile the site title wraps (otherwise it makes the page overflow).
 - **Modus**, **Elegant** (PC and Mac only): zoom with a mouse or a touchpad. Mobile touch gestures are not supported with these themes.
+- **Macadamia** (Piwigo 17): magnifier to the right of the photo, above the "next" arrow, or a "Zoom" line in the gear menu.
 - **Watermark**: the zoom uses the largest watermark-free derivative, not the original.
 - **private_derivative_protection**: the image URL goes through the `get_original_url` filter.
 - **Back2Front**: the verso can be zoomed like the recto.
@@ -116,6 +127,15 @@ A single option, `button_position`: `photo` (default) or `navbar`. It is stored 
 
 See the comment at the top of `main.inc.php` (in French, newest first).
 
+### Version 3.0 (2026-12-29)
+
+- Compatible with Piwigo 16.5 and 17
+- Macadamia theme of Piwigo 17 supported
+- Security: configuration form protected by a token
+- License: GPL version 2 or later
+
 ### License
 
-The plugin uses vanilla-js-wheel-zoom, © 2020 worka, MIT license (`LICENSE` file).
+Copyright (C) 2025-2026 Charles69. GNU General Public License, version 2 or, at your option, any later version: see `LICENSE`.
+
+The plugin uses vanilla-js-wheel-zoom, © 2020 worka, MIT license (`vanilla/LICENSE` file).

@@ -76,6 +76,11 @@ body.theme-elegant .superzoom-navbar-btn {
   margin-top: -8px !important;
 }
 
+/* Libellé : affiché seulement dans le menu de Macadamia */
+.superzoom-navbar-label {
+  display: none;
+}
+
 /* ========== MODE PHOTO : Position par défaut à côté de la photo ========== */
 .superzoom-btn-open {
   position: absolute;
@@ -93,6 +98,64 @@ body.theme-elegant .superzoom-navbar-btn {
   z-index: 10;
   width: 42px;
   height: 42px;
+}
+
+/* ========== Macadamia (Piwigo 17) ========== */
+
+/* Le cadre de la photo coupe ce qui dépasse. Sans position sur les conteneurs, la loupe se place par
+   rapport à .macadam-main-photo-stage : à côté du cadre, au-dessus de la flèche « suivante » */
+.macadam-photo-display .superzoom,
+.macadam-photo-display .superzoom-container {
+  position: static;
+}
+
+.macadam-photo-display .superzoom-btn-open {
+  top: 0;
+  left: auto;
+  right: 20px;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+}
+
+/* Mode navbar : le bouton est une ligne du menu de la roue dentée, sur fond clair */
+.macadam-actions-zone .superzoom-navbar-btn {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  width: 100% !important;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.macadam-actions-zone .superzoom-navbar-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.macadam-actions-zone .superzoom-navbar-btn svg path {
+  stroke: currentColor;
+}
+
+.macadam-actions-zone .superzoom-navbar-label {
+  display: inline;
+}
+
+/* Plein écran du thème : la photo garde toute la place, le zoom s'ouvre par double clic / double tap */
+.macadam-in-fullscreen .superzoom,
+.macadam-in-fullscreen .superzoom-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.macadam-in-fullscreen .superzoom-btn-open {
+  display: none;
 }
 
 .superzoom-wrapper {

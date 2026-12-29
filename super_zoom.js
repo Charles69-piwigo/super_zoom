@@ -25,8 +25,21 @@ document.addEventListener('DOMContentLoaded', function () {
   var wzoom = null;
   var isModalOpen = false;
 
+  // Macadamia (Piwigo 17) : en plein écran, le thème change de photo sans recharger la page. Si la
+  // vignette active n'est plus celle du chargement, on zoome sur la grande taille de la photo affichée.
+  function activeThumb() {
+    return document.querySelector('.macadam-carousel-strip .strip-thumb-item.active');
+  }
+  var initialThumb = activeThumb();
+  var initialThumbId = initialThumb ? initialThumb.dataset.imageId : null;
+
   // Fonction pour obtenir l'URL de l'image à zoomer
   function getCurrentImageUrl() {
+    var thumb = initialThumbId ? activeThumb() : null;
+    if (thumb && thumb.dataset.imageId !== initialThumbId && thumb.dataset.fullSrc) {
+      return thumb.dataset.fullSrc;
+    }
+
     // Vérifier si on est sur le verso
     var versoPage = document.getElementById('theVersoImage');
     
@@ -176,8 +189,9 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // Fermeture avec la touche Échap (événement natif du dialog)
+  // Il est asynchrone : s'il arrive après une réouverture, il ne concerne plus la modale affichée
   dialog.addEventListener('close', function() {
-    if (isModalOpen) {
+    if (isModalOpen && !dialog.open) {
       isModalOpen = false;
       document.body.focus();
       removeZoomFromUrl();
@@ -337,6 +351,25 @@ document.addEventListener('DOMContentLoaded', function () {
     pendingNav = setTimeout(function() { window.location.href = area.href; }, 380);
   }, true);
 
+  // Macadamia sur mobile : un simple tap sur la photo la passe en plein écran, dès le 1er tap d'un
+  // double tap. On diffère ce clic, comme la navigation ci-dessus ; un double tap l'annule.
+  var replayingClick = false;
+  document.addEventListener('click', function(e) {
+    if (replayingClick || isModalOpen || window.innerWidth > 768) return;
+    if (!lastTap || Date.now() - lastTap.time > 500) return;
+    if (!document.querySelector('.macadam-picture-container') || !pinchZone(e)) return;
+    if (e.target.closest('area[href], button, a')) return;
+    var target = e.target;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    clearTimeout(pendingNav);
+    pendingNav = setTimeout(function() {
+      replayingClick = true;
+      target.click();
+      replayingClick = false;
+    }, 380);
+  }, true);
+
   // Double clic / double tap touchpad sur la photo : ouvre la modale
   document.addEventListener('dblclick', function(e) {
     if (!pinchZone(e)) return;
@@ -418,6 +451,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function swipeNavigate(t) {
     if (!swipeStart || window.innerWidth >= 768) return false;
+    if (document.fullscreenElement) return false; // plein écran de Macadamia : il gère ses swipes
     var dx = t.clientX - swipeStart.x;
     var dy = t.clientY - swipeStart.y;
     var fast = Date.now() - swipeStart.time < 700;

@@ -3,6 +3,7 @@
 </div>
 
 <form method="post" action="" class="properties">
+  <input type="hidden" name="pwg_token" value="{$PWG_TOKEN}">
   <fieldset>
     <legend>{'super_zoom_button_position'|translate}</legend>
     

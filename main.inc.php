@@ -9,16 +9,38 @@ Author URI:
 */
 
 /*
+ * Copyright (C) 2025-2026 Charles69
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la GNU General
+ * Public License publiée par la Free Software Foundation, en version 2 ou, à votre choix, toute
+ * version ultérieure. Il est distribué SANS AUCUNE GARANTIE. Texte complet : fichier LICENSE.
+ */
+
+/*
  * Ce plugin Piwigo intègre la bibliothèque wheel-zoom.min.js
  * https://github.com/worka/vanilla-js-wheel-zoom
  * 
  * vanilla-js-wheel-zoom est distribué sous licence MIT © 2020 worka
- * Voir le fichier LICENSE pour plus de détails.
+ * Voir le fichier vanilla/LICENSE pour plus de détails.
  */
 
  /*
  // ============  VERSIONS de SUPER_ZOOM =========================================================
  // historique des versions
+ version 3.0 - 29/12/2026 (regroupe 2.5.1 et 2.5.2)
+     compatible Piwigo 16.5 et 17
+      licence du plugin : GPL version 2 ou ultérieure (fichier LICENSE)
+      sécurité : jeton pwg_token exigé pour enregistrer la configuration, position du bouton vérifiée
+      garde dans les fichiers de langue, index.php ajouté dans template et vanilla
+      Piwigo 17 / thème Macadamia : la loupe ne réagissait pas, le pied de page de ce thème n'affiche pas
+      « footer_elements ». Les scripts passent par le chargeur du cœur (func_combine_script), affiché par
+      tous les thèmes en 16 comme en 17 ; la modale (mode barre) et l'URL du verso par PLUGIN_PICTURE_AFTER
+      bouton de la barre ajouté avec add_picture_button (une ligne par plugin dans le menu de Macadamia)
+      Macadamia : loupe placée au-dessus de la flèche « suivante » (elle était coupée par le cadre), icône et libellé lisibles dans
+      le menu, zoom sur la photo affichée quand on a changé de photo en plein écran, double tap sur mobile
+      corrigé : croix sans effet quand la modale était rouverte juste après sa fermeture
+
  version 2.5 - 31/10/2026
       regroupement des versions v2.4.1 à v2.4.12
       pour publication sur PEM
@@ -181,14 +203,21 @@ function super_zoom_link() {
   $super_zoom_config = isset($conf['super_zoom_config']) ? safe_unserialize($conf['super_zoom_config']) : array('button_position' => 'photo');
   $button_position = isset($super_zoom_config['button_position']) ? $super_zoom_config['button_position'] : 'photo';
   
-  $root = get_absolute_root_url();
-  $template->append('footer_elements', '
-    <script src="' . $root . 'plugins/super_zoom/vanilla/wheel-zoom.min.js"></script>
-    <script src="' . $root . 'plugins/super_zoom/super_zoom.js?v=' . @filemtime(__DIR__ . '/super_zoom.js') . '"></script>
-    <script>
-      window.superZoomButtonPosition = "' . $button_position . '";
-    </script>
-  ');
+  // Chargeur de scripts du cœur, et pas « footer_elements » : le thème Macadamia (Piwigo 17) ne l'affiche pas
+  $template->func_combine_script(array(
+    'id'      => 'superzoom.wheel',
+    'load'    => 'footer',
+    'path'    => 'plugins/super_zoom/vanilla/wheel-zoom.min.js',
+    'version' => @filemtime(__DIR__ . '/vanilla/wheel-zoom.min.js'),
+  ));
+  $template->func_combine_script(array(
+    'id'      => 'superzoom',
+    'load'    => 'footer',
+    'require' => 'superzoom.wheel',
+    'path'    => 'plugins/super_zoom/super_zoom.js',
+    'version' => @filemtime(__DIR__ . '/super_zoom.js'),
+  ));
+  $template->block_footer_script(array(), 'window.superZoomButtonPosition = ' . json_encode($button_position, JSON_HEX_TAG) . ';');
 }
 
 //--------------------------------------------------------------------------------
@@ -298,7 +327,7 @@ function super_zoom_prepare() {
         $url_verso_full = trigger_change('get_original_url', $url_base . $url_relative, $verso_src);
       }
       
-      $template->append('footer_elements', '
+      $template->concat('PLUGIN_PICTURE_AFTER', '
   <script>
     window.jsUrlVersoSUPZ = "' . $url_verso_full . '";
   </script>
@@ -333,10 +362,10 @@ function super_zoom_prepare() {
     $modal_only = $template->parse('zoomcontrol', true);
     
     // Injecter le bouton dans la navbar photo
-    $template->concat('PLUGIN_PICTURE_ACTIONS', $navbar_button);
+    $template->add_picture_button($navbar_button);
     
-    // Ajouter la modale dans le footer
-    $template->append('footer_elements', $modal_only);
+    // Ajouter la modale sous la photo (super_zoom.js la déplace ensuite dans <body>)
+    $template->concat('PLUGIN_PICTURE_AFTER', $modal_only);
     
     //error_log('=== MODE NAVBAR : FIN ===');
     
